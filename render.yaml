@@ -1,6 +1,9 @@
-# Render.com blueprint. One always-on web service (keeps the socket hub and the
-# ball simulator alive). Import this repo as a Blueprint, or create a Web Service
-# manually with build `npm install` and start `npm start`.
+# Render.com blueprint. One always-on web service (keeps the WebSocket hub and
+# the ball simulator alive). Deploy either by:
+#   A) Blueprint:  New + -> Blueprint -> point at this repo, or
+#   B) Public repo: New + -> Web Service -> "Public Git repository" ->
+#      https://github.com/rohanrajendrasawakhare-cpu/krikbuzz-live
+#      build: npm install   start: npm start   health check: /api/health
 services:
   - type: web
     name: krikbuzz-live
@@ -13,15 +16,13 @@ services:
       - key: NODE_VERSION
         value: "22.12.0"
       - key: JWT_SECRET
-        generateValue: true
+        generateValue: true          # Render generates a strong secret
       - key: DB_PATH
-        value: /var/data/krikbuzz.db
+        value: ./data/krikbuzz.db     # ephemeral on free plan; demo match reseeds on boot
       - key: LLM_PROVIDER
-        value: none            # set to "groq" and add GROQ_API_KEY to enable the real LLM
+        value: none                   # set to "groq" and add GROQ_API_KEY to enable the real LLM
       - key: GROQ_API_KEY
-        sync: false
-    # Optional persistent disk so the SQLite file survives restarts.
-    disk:
-      name: krikbuzz-data
-      mountPath: /var/data
-      sizeGB: 1
+        sync: false                   # add in the dashboard if you use Groq
+# NOTE: the free plan has no persistent disk and sleeps after ~15 min idle (it
+# wakes on the next request). For always-on + persistent storage, upgrade the
+# plan and add a `disk:` block mounted at the DB_PATH directory.
