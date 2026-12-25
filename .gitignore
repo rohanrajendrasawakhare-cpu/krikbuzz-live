@@ -1,0 +1,9 @@
+node_modules/
+*.log
+.env
+.env.local
+data/*.db
+data/*.db-*
+dist/
+.DS_Store
+scripts/publish.ps1
