@@ -6,7 +6,7 @@ always-live ball simulator, and a mobile-first web client with a live scoreboard
 ball-by-ball feed, over predictions, a leaderboard, fan chat and grounded "Ask the
 match" Q&A.
 
-> **Live demo:** _add your deployed URL here_
+> **Live demo:** https://krikbuzz-live-nm52.onrender.com
 > **Demo admin:** `admin@krikbuzz.live` / `admin12345`
 
 ---
